@@ -185,14 +185,6 @@ class WeatherBot:
         is_daytime: Optional[bool] = None
         if cloud_cover is not None:
             clouds = self._number(cloud_cover) * 100
-            if clouds == 0:
-                cloud_text = ""
-            elif clouds < 30:
-                cloud_text = f"🌤️ {clouds:.0f}%"
-            elif clouds < 70:
-                cloud_text = f"⛅ {clouds:.0f}%"
-            else:
-                cloud_text = f"☁️ {clouds:.0f}%"
 
         visibility = current.get("visibility")
         visibility_text = (
@@ -267,6 +259,15 @@ class WeatherBot:
 
         if cloud_cover is not None and clouds == 0:
             cloud_text = "🌙 Serene" if is_daytime is False else "☀️ Sunny"
+        elif cloud_cover is not None and clouds < 30:
+            cloud_icon = "🌤️" if is_daytime is not False else "🌙"
+            cloud_text = f"{cloud_icon} {clouds:.0f}%"
+        elif cloud_cover is not None and clouds < 70:
+            cloud_icon = "⛅" if is_daytime is not False else "🌙"
+            cloud_text = f"{cloud_icon} {clouds:.0f}%"
+        elif cloud_cover is not None:
+            cloud_icon = "☁️" if is_daytime is not False else "🌙"
+            cloud_text = f"{cloud_icon} {clouds:.0f}%"
 
         if condition_icon:
             cloud_percentage = f"{clouds:.0f}%" if cloud_cover is not None else ""
